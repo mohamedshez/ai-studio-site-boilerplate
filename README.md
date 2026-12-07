@@ -2,6 +2,11 @@
 
 A starter for company websites. Edit the site in Google AI Studio, push it to GitHub, and it goes live on Google Cloud Run.
 
+![Next.js 16](https://img.shields.io/badge/Next.js-16-4285f4?style=flat&labelColor=3c4043&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-ea4335?style=flat&labelColor=3c4043&logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-f29900?style=flat&labelColor=3c4043&logo=typescript&logoColor=white)
+![Node 22](https://img.shields.io/badge/Node-22-34a853?style=flat&labelColor=3c4043&logo=nodedotjs&logoColor=white)
+
 ```mermaid
 flowchart LR
     E["✏️ Edit<br/>AI Studio or locally"] -->|"push to dev"| D["🔒 Development site<br/>sign-in, banner,<br/>hidden from search"]
