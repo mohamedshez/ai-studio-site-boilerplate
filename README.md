@@ -1,6 +1,20 @@
+<div align="center">
+
 # AI Studio site boilerplate
 
-A starting point for a marketing website that can be edited in Google AI Studio and is delivered through GitHub to Google Cloud Run.
+**A marketing site you can edit in Google AI Studio and deliver through GitHub to Google Cloud Run.**
+
+[Run it locally](#run-it-on-your-computer) · [Set up Google Cloud](#set-up-google-cloud-once) · [Day to day](#day-to-day) · [What is in this repository](#what-is-in-this-repository)
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-121619?logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-1d3461?logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Node 22](https://img.shields.io/badge/Node-22-0f7a55?logo=nodedotjs&logoColor=white)
+![Google Cloud Cloud Run](https://img.shields.io/badge/Google_Cloud-Cloud_Run-3178c6?logo=googlecloud&logoColor=white)
+
+</div>
+
+What you get:
 
 - A private **development site**: sign-in required, banner shown, hidden from search engines.
 - A public **production site**.
@@ -14,15 +28,18 @@ The example company, Larkfield Labs, is fictional.
 You need Node.js 22.18 or later.
 
 ```bash
+git clone https://github.com/mohamedshez/ai-studio-site-boilerplate.git
+cd ai-studio-site-boilerplate
 cp .env.example .env.local
-npm install
-npm test
+npm ci
 npm run dev
 ```
 
 Open http://localhost:3000 and sign in with the `DEV_AUTH_USER` and `DEV_AUTH_PASSWORD` values from `.env.local`.
 
-With `SMTP_HOST` empty the form runs in dry-run mode: nothing is sent, and the page tells you which inbox the message would have gone to.
+## What works without any settings
+
+The values in `.env.example` are enough to see every page. With `SMTP_HOST` empty the contact form runs in dry-run mode: nothing is sent, and the page tells you which inbox the message would have gone to.
 
 To run the container instead:
 
@@ -30,6 +47,23 @@ To run the container instead:
 docker build -t site .
 docker run --rm -p 8080:8080 -e SITE_ENV=production -e CONTACT_TO_GENERAL=hello@example.com site
 ```
+
+## Check your changes
+
+```bash
+npm test
+npm run build
+```
+
+GitHub runs the same checks on pull requests and on pushes to `dev` and `main`.
+
+## If something goes wrong
+
+| Problem | Fix |
+| --- | --- |
+| Every page returns 503 | Set `DEV_AUTH_USER` and `DEV_AUTH_PASSWORD` in `.env.local`, then restart. |
+| `npm test` fails on the `.ts` files | Run `node -v`. You need 22.18 or later. |
+| Port 3000 is in use | Run `npm run dev -- -p 3001` and open <http://localhost:3001>. |
 
 ## Settings
 
@@ -110,7 +144,7 @@ Cloud Run can serve a subdomain while DNS stays with your registrar:
 3. Add the CNAME record it prints at your registrar and wait for the certificate.
 4. Set `SITE_URL` for that environment in GitHub and deploy again.
 
-## Where things are
+## What is in this repository
 
 | Path | Purpose |
 |---|---|
